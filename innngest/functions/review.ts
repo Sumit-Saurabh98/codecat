@@ -33,12 +33,18 @@ export const generateReview = inngest.createFunction(
           prNumber
         );
 
+        const {description, diff, title} = data
+
+        console.log("PR Data:", {description, diff: diff.slice(0, 1000), title});
+
         return { ...data, token: account.accessToken };
       }
     );
 
     const context = await step.run("retrieve-context", async () => {
       const query = `${title}\n${description}`;
+
+      console.log("Retrieving context for query:", query);
 
       return await retrieveContext(query, `${owner}/${repo}`);
     });
